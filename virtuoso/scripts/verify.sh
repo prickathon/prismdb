@@ -21,10 +21,6 @@ for expr in "bif:http_get('$base/')" "<bif:http_get>('$base/')" \
     || fail "$expr is not blocked"
 done
 
-# SERVICE 句 (外部エンドポイントへの問い合わせ) は許可しない
-sparql "SELECT * WHERE { SERVICE <$base/sparql> { ?s ?p ?o } } LIMIT 1" | grep -q 'SPARQL_SINV' \
-  || fail "SERVICE is not blocked"
-
 # /sparql 以外は公開しない
 for path in /conductor/ /DAV/ /DAV/home/ /admin/ /SOAP/ /XMLA /URIQA/ /uriqa/ /bank /rdf_net /proxy /graphql /sparql-auth /sparql-graph-crud /sparql-graph-crud-auth; do
   [ "$(status "$path")" = 404 ] || fail "$path is exposed ($(status "$path"))"

@@ -8,6 +8,8 @@ on:
 env:
   GCP_PROJECT: prismdb
   GCP_REGION: asia-northeast1
+  # プロジェクトの権限を持たない、Cloud Run の実行専用サービスアカウント
+  RUN_SERVICE_ACCOUNT: cloud-run-runtime@prismdb.iam.gserviceaccount.com
 
 jobs:
 
@@ -60,8 +62,6 @@ jobs:
           build-contexts: |
             csv2rdf=./csv2rdf
             data=./_data
-          build-args: |
-            DBA_PASSWORD=${{ secrets.DBA_PASSWORD }}
 
       - name: Deploy to Cloud Run
         run: |
@@ -70,6 +70,7 @@ jobs:
               --project $GCP_PROJECT \
               --region $GCP_REGION \
               --platform managed \
+              --service-account $RUN_SERVICE_ACCOUNT \
               --memory 512Mi \
               --allow-unauthenticated \
               --quiet \

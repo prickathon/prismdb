@@ -10,8 +10,6 @@ services:
       additional_contexts:
         csv2rdf: ./csv2rdf
         data: ./_data
-      args:
-        DBA_PASSWORD: abcd
   web:
     environment: 
       PORT: 1234

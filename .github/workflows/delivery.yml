@@ -8,6 +8,8 @@ on:
 env:
   GCP_PROJECT: prismdb
   GCP_REGION: asia-northeast1
+  # プロジェクトの権限を持たない、Cloud Run の実行専用サービスアカウント
+  RUN_SERVICE_ACCOUNT: cloud-run-runtime@prismdb.iam.gserviceaccount.com
 
 jobs:
 
@@ -70,6 +72,7 @@ jobs:
               --project $GCP_PROJECT \
               --region $GCP_REGION \
               --platform managed \
+              --service-account $RUN_SERVICE_ACCOUNT \
               --memory 512Mi \
               --allow-unauthenticated \
               --quiet \

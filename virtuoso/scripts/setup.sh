@@ -5,7 +5,8 @@ cd /data
 
 HTTP_PORT=8890
 GRAPH="${DEFAULT_GRAPH:-http://localhost:8890/DAV}"
-: "${DBA_PASSWORD:?DBA_PASSWORD is required}"
+# 管理者としてログインするのはこのスクリプトの中だけなので、使い捨てのパスワードを設定する
+DBA_PASSWORD=$(openssl rand -hex 32)
 
 ini() { inifile +inifile /data/virtuoso.ini +section "$1" +key "$2" +value "$3"; }
 

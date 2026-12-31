@@ -4,7 +4,6 @@ on: [pull_request]
 
 env:
   SPARQL_ENDPOINT_URL: https://prismdb.takanakahiko.me/sparql
-  DBA_PASSWORD: hogehuga
 
 jobs:
 
@@ -39,5 +38,3 @@ jobs:
           build-contexts: |
             csv2rdf=./csv2rdf
             data=./_data
-          build-args: |
-            DBA_PASSWORD=${{ env.DBA_PASSWORD }}

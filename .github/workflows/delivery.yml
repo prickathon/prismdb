@@ -62,8 +62,6 @@ jobs:
           build-contexts: |
             csv2rdf=./csv2rdf
             data=./_data
-          build-args: |
-            DBA_PASSWORD=${{ secrets.DBA_PASSWORD }}
 
       - name: Deploy to Cloud Run
         run: |
